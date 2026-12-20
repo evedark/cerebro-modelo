@@ -1,0 +1,204 @@
+{
+ "10": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf"
+  }
+ },
+ "11": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf"
+  }
+ },
+ "12": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "10",
+    0
+   ],
+   "lora_name": "wan2.2-i2v-lightning-4step-high_noise.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "13": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "11",
+    0
+   ],
+   "lora_name": "wan2.2-i2v-lightning-4step-low_noise.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "14": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "12",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "15": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "13",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "16": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "17": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "16",
+    0
+   ],
+   "text": "anime scene, a woman on a train platform at night turns her head slowly and smiles, her coat moves in the wind, static camera"
+  }
+ },
+ "18": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "16",
+    0
+   ],
+   "text": "nsfw, suggestive, morphing face, distorted face, extra limbs, flicker, blurry, low quality, text, watermark, camera shake"
+  }
+ },
+ "19": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "20": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "exemplo/inicio.png"
+  }
+ },
+ "21": {
+  "class_type": "WanImageToVideo",
+  "inputs": {
+   "positive": [
+    "17",
+    0
+   ],
+   "negative": [
+    "18",
+    0
+   ],
+   "vae": [
+    "19",
+    0
+   ],
+   "width": 512,
+   "height": 640,
+   "length": 81,
+   "batch_size": 1,
+   "start_image": [
+    "20",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "14",
+    0
+   ],
+   "positive": [
+    "21",
+    0
+   ],
+   "negative": [
+    "21",
+    1
+   ],
+   "latent_image": [
+    "21",
+    2
+   ],
+   "add_noise": "enable",
+   "noise_seed": 20261219,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "start_at_step": 0,
+   "end_at_step": 2,
+   "return_with_leftover_noise": "enable"
+  }
+ },
+ "23": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "15",
+    0
+   ],
+   "positive": [
+    "21",
+    0
+   ],
+   "negative": [
+    "21",
+    1
+   ],
+   "latent_image": [
+    "22",
+    0
+   ],
+   "add_noise": "disable",
+   "noise_seed": 20261219,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "start_at_step": 2,
+   "end_at_step": 10000,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "24": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "23",
+    0
+   ],
+   "vae": [
+    "19",
+    0
+   ]
+  }
+ },
+ "25": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "24",
+    0
+   ],
+   "filename_prefix": "exemplo-curta/gerados/teste/video/frame"
+  }
+ }
+}

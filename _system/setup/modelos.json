@@ -1,0 +1,122 @@
+{
+ "_leia": "Modelos da fila de animação. 'salvar_como' é o nome que os workflows esperam: não mude. Tamanhos em bytes, conferidos em 2026-12-20. Baixe com: python _system/setup/baixar_modelos.py <pasta-models> <pacote>",
+ "pacotes": {
+  "basico": "Quadro anime + vídeo sem fala (Wan 2.2). Necessário pra fila.",
+  "fala": "Lip sync padrão (InfiniteTalk). Precisa do básico.",
+  "fala-alternativa": "Lip sync mais rápido (S2V). Opcional."
+ },
+ "modelos": [
+  {
+   "pacote": "basico",
+   "pasta": "checkpoints",
+   "salvar_como": "animagine-xl-4.0-opt.safetensors",
+   "url": "https://huggingface.co/cagliostrolab/animagine-xl-4.0/resolve/main/animagine-xl-4.0-opt.safetensors",
+   "bytes": 6938350040,
+   "para": "Quadro anime (Animagine XL 4.0)"
+  },
+  {
+   "pacote": "basico",
+   "pasta": "unet",
+   "salvar_como": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+   "url": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+   "bytes": 9651728896,
+   "para": "Vídeo sem fala: Wan 2.2 I2V (parte high noise)"
+  },
+  {
+   "pacote": "basico",
+   "pasta": "unet",
+   "salvar_como": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+   "url": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+   "bytes": 9651728896,
+   "para": "Vídeo sem fala: Wan 2.2 I2V (parte low noise)"
+  },
+  {
+   "pacote": "basico",
+   "pasta": "loras",
+   "salvar_como": "wan2.2-i2v-lightning-4step-high_noise.safetensors",
+   "url": "https://huggingface.co/lightx2v/Wan2.2-Lightning/resolve/main/Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/high_noise_model.safetensors",
+   "bytes": 1226977424,
+   "para": "LoRA Lightning 4 passos (high)"
+  },
+  {
+   "pacote": "basico",
+   "pasta": "loras",
+   "salvar_como": "wan2.2-i2v-lightning-4step-low_noise.safetensors",
+   "url": "https://huggingface.co/lightx2v/Wan2.2-Lightning/resolve/main/Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/low_noise_model.safetensors",
+   "bytes": 1226977424,
+   "para": "LoRA Lightning 4 passos (low)"
+  },
+  {
+   "pacote": "basico",
+   "pasta": "text_encoders",
+   "salvar_como": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "bytes": 6735906897,
+   "para": "Codificador de texto do Wan"
+  },
+  {
+   "pacote": "basico",
+   "pasta": "vae",
+   "salvar_como": "wan_2.1_vae.safetensors",
+   "url": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/VAE/Wan2.1_VAE.safetensors",
+   "bytes": 253815318,
+   "para": "VAE do Wan"
+  },
+  {
+   "pacote": "fala",
+   "pasta": "unet",
+   "salvar_como": "wan2.1-i2v-14b-480p-Q4_K_M.gguf",
+   "url": "https://huggingface.co/city96/Wan2.1-I2V-14B-480P-gguf/resolve/main/wan2.1-i2v-14b-480p-Q4_K_M.gguf",
+   "bytes": 11341184384,
+   "para": "Lip sync: Wan 2.1 I2V 480p"
+  },
+  {
+   "pacote": "fala",
+   "pasta": "loras",
+   "salvar_como": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+   "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+   "bytes": 738005744,
+   "para": "Lip sync: LoRA lightx2v (menos passos)"
+  },
+  {
+   "pacote": "fala",
+   "pasta": "model_patches",
+   "salvar_como": "wan2.1_infiniteTalk_single_fp16.safetensors",
+   "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/InfiniteTalk/Wan2_1-InfiniTetalk-Single_fp16.safetensors",
+   "bytes": 5125258232,
+   "para": "Lip sync: patch InfiniteTalk"
+  },
+  {
+   "pacote": "fala",
+   "pasta": "audio_encoders",
+   "salvar_como": "wav2vec2-chinese-base_fp16.safetensors",
+   "url": "https://huggingface.co/Kijai/wav2vec2_safetensors/resolve/main/wav2vec2-chinese-base_fp16.safetensors",
+   "bytes": 190115368,
+   "para": "Lip sync: leitor de áudio (wav2vec2)"
+  },
+  {
+   "pacote": "fala-alternativa",
+   "pasta": "unet",
+   "salvar_como": "Wan2.2-S2V-14B-Q4_K_M.gguf",
+   "url": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q4_K_M.gguf",
+   "bytes": 13861697120,
+   "para": "Lip sync rápido: Wan 2.2 S2V"
+  },
+  {
+   "pacote": "fala-alternativa",
+   "pasta": "loras",
+   "salvar_como": "wan2.2-t2v-lightning-4step-v1.1-high_noise.safetensors",
+   "url": "https://huggingface.co/lightx2v/Wan2.2-Lightning/resolve/main/Wan2.2-T2V-A14B-4steps-lora-rank64-Seko-V1.1/high_noise_model.safetensors",
+   "bytes": 1226977424,
+   "para": "Lip sync rápido: LoRA Lightning"
+  },
+  {
+   "pacote": "fala-alternativa",
+   "pasta": "audio_encoders",
+   "salvar_como": "wav2vec2_large_english_fp16.safetensors",
+   "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors",
+   "bytes": 630997322,
+   "para": "Lip sync rápido: leitor de áudio"
+  }
+ ]
+}

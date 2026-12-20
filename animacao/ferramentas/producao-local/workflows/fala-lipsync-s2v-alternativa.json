@@ -1,0 +1,173 @@
+{
+ "10": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "Wan2.2-S2V-14B-Q4_K_M.gguf"
+  }
+ },
+ "12": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "10",
+    0
+   ],
+   "lora_name": "wan2.2-t2v-lightning-4step-v1.1-high_noise.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "14": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "12",
+    0
+   ],
+   "shift": 8.0
+  }
+ },
+ "16": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "17": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "16",
+    0
+   ],
+   "text": "anime scene, a woman on a train platform at night talks calmly to someone in front of her, natural head movement, static camera"
+  }
+ },
+ "18": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "16",
+    0
+   ],
+   "text": "nsfw, suggestive, morphing face, distorted mouth, extra teeth, extra limbs, flicker, blurry, low quality, text, watermark, camera shake"
+  }
+ },
+ "19": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "20": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "exemplo/inicio.png"
+  }
+ },
+ "30": {
+  "class_type": "LoadAudio",
+  "inputs": {
+   "audio": "exemplo-fala.wav"
+  }
+ },
+ "31": {
+  "class_type": "AudioEncoderLoader",
+  "inputs": {
+   "audio_encoder_name": "wav2vec2_large_english_fp16.safetensors"
+  }
+ },
+ "32": {
+  "class_type": "AudioEncoderEncode",
+  "inputs": {
+   "audio_encoder": [
+    "31",
+    0
+   ],
+   "audio": [
+    "30",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "WanSoundImageToVideo",
+  "inputs": {
+   "positive": [
+    "17",
+    0
+   ],
+   "negative": [
+    "18",
+    0
+   ],
+   "vae": [
+    "19",
+    0
+   ],
+   "width": 512,
+   "height": 640,
+   "length": 77,
+   "batch_size": 1,
+   "audio_encoder_output": [
+    "32",
+    0
+   ],
+   "ref_image": [
+    "20",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "14",
+    0
+   ],
+   "positive": [
+    "21",
+    0
+   ],
+   "negative": [
+    "21",
+    1
+   ],
+   "latent_image": [
+    "21",
+    2
+   ],
+   "seed": 20261219,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "24": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "22",
+    0
+   ],
+   "vae": [
+    "19",
+    0
+   ]
+  }
+ },
+ "25": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "24",
+    0
+   ],
+   "filename_prefix": "exemplo-curta/gerados/teste/fala-s2v/frame"
+  }
+ }
+}

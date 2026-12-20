@@ -1,0 +1,54 @@
+{
+ "episodio": "ep01",
+ "titulo": "A Última Plataforma",
+ "quadros": "animacao/projetos/exemplo-curta/gerados/ep01",
+ "saida": "animacao/projetos/exemplo-curta/gerados/ep01/local",
+ "takes": 1,
+ "max_quadros_fala": 97,
+ "estilo_prompt": "Vertical 2D anime, clean line art, cel shading, rainy night, neon station lights, consistent face and red coat. ",
+ "negativo": "nsfw, morphing face, distorted mouth, extra teeth, extra fingers, extra limbs, flicker, blurry, low quality, text, subtitles, watermark, camera shake",
+ "vozes": {
+  "mulher": {
+   "ref": "animacao/projetos/exemplo-curta/gerados/vozes/mulher-ref.wav",
+   "estilo": "落ち着いた低い声で、少し疲れたように話す。"
+  }
+ },
+ "planos": [
+  {
+   "id": "01",
+   "tipo": "edicao",
+   "quadro": "plano-01.png",
+   "dur": 3
+  },
+  {
+   "id": "02",
+   "tipo": "animar",
+   "quadro": "plano-02.png",
+   "dur": 5,
+   "movimento": "the woman in a red coat glances at her wristwatch and sighs, rain falls behind her, static camera"
+  },
+  {
+   "id": "03",
+   "tipo": "fala",
+   "quadro": "plano-03.png",
+   "dur": 4,
+   "movimento": "close-up, the woman speaks quietly, looking down, natural head movement, static camera",
+   "falas": [
+    {
+     "quem": "mulher",
+     "texto": "あと五分。",
+     "legenda": "Mais cinco minutos.",
+     "inicio": 0.4
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "tipo": "animar",
+   "quadro": "plano-04.png",
+   "dur": 3,
+   "se_faltar": "estender",
+   "movimento": "train headlights slowly light up the woman's face, static camera"
+  }
+ ]
+}

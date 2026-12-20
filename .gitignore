@@ -1,0 +1,52 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.obsidian/workspace*.json
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+
+# Credenciais: nunca no git
+**/.env
+**/.env.*
+!**/.env.example
+
+# Estado da instalação desta máquina
+_system/configurado.json
+_system/setup/*.log
+
+# Mídia solta: só no disco (ou no Drive/OneDrive)
+/gerados/*
+!/gerados/LEIA-ME.md
+
+# Animação: mídia de cada projeto fica fora do git
+/animacao/projetos/*/gerados/
+/animacao/projetos/*.png
+/animacao/projetos/*.jpg
+/animacao/projetos/*.webp
+/animacao/projetos/*.mp4
+/animacao/projetos/_avulsos/
+/animacao/apoio/recursos/
+# Configuração da máquina pra fila do ComfyUI
+/animacao/ferramentas/producao-local/maquina.json
+# Montagem no HyperFrames: texto no git; mídia e pastas de trabalho, não
+/animacao/projetos/*/montagem/**/assets/
+/animacao/projetos/*/montagem/**/.hyperframes/
+/animacao/projetos/*/montagem/**/node_modules/
+/animacao/projetos/*/montagem/**/renders/
+/animacao/projetos/*/montagem/**/*.mp4
+/animacao/projetos/*/montagem/**/*.mov
+/animacao/projetos/*/montagem/**/*.wav
+/animacao/projetos/*/montagem/**/*.mp3
+/animacao/projetos/*/montagem/**/*.png
+/animacao/projetos/*/montagem/**/*.jpg
+/animacao/projetos/*/montagem/**/*.webp
+# Motion guide: baixado pela instalação; só o README e o render.cmd ficam no git
+/animacao/ferramentas/motion-guide/*
+!/animacao/ferramentas/motion-guide/LEIA-ME.md
+!/animacao/ferramentas/motion-guide/render.cmd
+# Skills do HyperFrames: instaladas pela instalação (testes de terceiros fora do git)
+/.claude/skills/**/*.test.*
+/.agents/skills/**/*.test.*
