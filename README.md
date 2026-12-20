@@ -10,6 +10,8 @@ Vem com um **estúdio de animação** pronto (`animacao/`): o passo a passo de u
 2. Baixe esta pasta (botão **Code → Download ZIP** no GitHub, ou `git clone`) e coloque onde quiser. Uma pasta do Google Drive ou do OneDrive funciona e deixa o cérebro nos seus outros computadores.
 3. Abra a pasta no Claude Code e escreva: **instala**.
 
+Antes, leia o **`START_HERE.txt`**: explica em 5 minutos o que a pasta faz, o que precisa de computador e como usar o RunPod se você não tiver placa de vídeo.
+
 O Claude começa com umas perguntas (nome do cérebro, o que você faz, em que áreas trabalha, se vai usar a animação e em que computador) e depois monta tudo sozinho: pastas, manual, contexto e, se você quiser, as dependências da animação. Ele pede sua confirmação antes de qualquer download grande ou instalação.
 
 ## O que tem aqui
@@ -29,7 +31,7 @@ Os manuais ficam na raiz: `AGENTS.md` (as regras do cérebro, pra qualquer agent
 ## Animação: o que você vai precisar
 
 - **Pra roteiro, storyboard, câmera (motion guide) e montagem (HyperFrames):** qualquer computador com Windows ou Mac.
-- **Pra gerar vídeo e lip sync no próprio PC (ComfyUI):** Windows com placa NVIDIA de **12 GB de VRAM ou mais**, 32 GB de RAM e uns **60 a 90 GB livres** num SSD pros modelos. Com menos que isso, dá pra usar o resto do estúdio e gerar o vídeo num serviço pago.
+- **Pra gerar vídeo e lip sync no próprio PC (ComfyUI):** Windows com placa NVIDIA de **12 GB de VRAM ou mais**, 32 GB de RAM e uns **60 a 90 GB livres** num SSD pros modelos. Sem isso, alugue a placa por hora no **RunPod** (passo a passo no `START_HERE.txt`) ou gere o vídeo num serviço pago.
 
 Tudo é instalado pela conversa de instalação. O que ela faz está em `.claude/skills/configurar/SKILL.md`, se você quiser ler antes.
 

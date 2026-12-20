@@ -17,6 +17,7 @@ A instalação (skill `configurar`) monta tudo isto. Pra conferir o que já est�
 - O nó **ComfyUI-GGUF** (os vídeos usam modelos `.gguf`).
 - Os **modelos** de `_system/setup/modelos.json`, baixados por `_system/setup/baixar_modelos.py`: pacote `basico` (quadro + vídeo sem fala, ~36 GB), `fala` (lip sync, ~17 GB) e, opcional, `fala-alternativa` (lip sync mais rápido, ~16 GB).
 - **Voz (opcional):** o Irodori-TTS, que só fala **japonês**, num ambiente Python separado. Sem ele, a etapa de vozes é pulada e você põe falas gravadas por você ou geradas em outro lugar.
+- **Sem essa placa:** alugue uma no RunPod e use o ComfyUI pelo navegador, com os mesmos workflows e modelos (passo a passo no `START_HERE.txt` da raiz, seção "SEM PLACA DE VÍDEO"). A fila não roda com o ComfyUI remoto: gere plano por plano e salve o take em `gerados/<ep>/local/takes/<plano>-t1.mp4`; o `montar` da fila monta o rascunho com eles, sem placa.
 - `maquina.json`, nesta pasta: as pastas e os Pythons desta máquina. A instalação cria (com `_system/setup/configurar_comfy.py`); fica fora do git, porque cada máquina tem o seu.
 
 ## Etapas e workflows

@@ -371,11 +371,21 @@ def cobrir(img, box_src=None):
     return img.resize((W, H), Image.BICUBIC, box=(x0, y0, x1, y1))
 
 
+def ler_mp4(caminho):
+    """Quadros (PIL) e fps de um MP4 posto à mão em takes/."""
+    with av.open(str(caminho)) as c:
+        st = c.streams.video[0]
+        fps = float(st.average_rate or 24)
+        return [fr.to_image() for fr in c.decode(st)], fps
+
+
 def montar(cfg, saida, estado, planos, nome):
     itens, t = [], 0.0
     for pl in planos:
         q = quadro_de(cfg, pl)
-        falta = pl["tipo"] != "preto" and (not q or not q.exists())
+        manual = saida / "takes" / f'{pl["id"]}-t{pl.get("take", 1)}.mp4'
+        tem_manual = pl["tipo"] in ("animar", "fala") and manual.exists()
+        falta = pl["tipo"] != "preto" and (not q or not q.exists()) and not tem_manual
         d = dur_efetiva(pl, estado)
         if falta and pl.get("se_faltar") == "estender" and itens:
             itens[-1]["dur"] += d
@@ -390,14 +400,19 @@ def montar(cfg, saida, estado, planos, nome):
             it["modo"] = "falta"
             it["tag"] = f'plano {pl["id"]} · falta quadro ({pl.get("quadro")})'
         else:
-            base = Image.open(q).convert("RGB")
-            it["still"] = recortar(base, pl.get("recorte"), W / H)
+            if q and q.exists():
+                it["still"] = recortar(Image.open(q).convert("RGB"), pl.get("recorte"), W / H)
             it["modo"] = "still"
             if pl["tipo"] in ("animar", "fala"):
                 takes = estado["videos"].get(pl["id"], {}).get("takes", [])
                 escolha = [tk for tk in takes if tk["n"] == pl.get("take", 1)] or takes[:1]
                 if escolha:
                     it["modo"], it["frames"], it["fps"] = "video", escolha[0]["frames"], escolha[0]["fps"]
+                elif tem_manual:
+                    # take gerado fora da fila (ex.: ComfyUI no RunPod) e salvo com o nome que a fila usaria
+                    it["frames"], it["fps"] = ler_mp4(manual)
+                    it["modo"] = "video"
+                    log(f'montar: {pl["id"]} usa o take que já estava em takes/ ({manual.name})')
                 else:
                     it["tag"] = "sem vídeo ainda (quadro parado)"
         itens.append(it)
@@ -439,10 +454,11 @@ def montar(cfg, saida, estado, planos, nome):
         elif it["modo"] == "video":
             idx = min(int(tl * it["fps"]), len(it["frames"]) - 1)
             f = it["frames"][idx]
-            if f not in cache:
+            chave = id(f) if isinstance(f, Image.Image) else f
+            if chave not in cache:
                 cache.clear()
-                cache[f] = cobrir(Image.open(f).convert("RGB"))
-            im = cache[f].copy()
+                cache[chave] = cobrir((f if isinstance(f, Image.Image) else Image.open(f)).convert("RGB"))
+            im = cache[chave].copy()
         else:
             s = it["still"]
             z = 1 + 0.035 * (tl / max(it["dur"], 0.1))

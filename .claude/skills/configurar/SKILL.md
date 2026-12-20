@@ -42,7 +42,7 @@ Use a ferramenta de perguntas (AskUserQuestion) quando houver opções; para res
    - **Lip sync rápido**, opcional: pacote `fala-alternativa` (~16 GB).
    - **Voz em japonês** (Irodori-TTS), opcional: ~6 GB.
 
-   Sem NVIDIA de 12 GB (ou no Mac): instale só o básico e explique que o vídeo sai num serviço pago, com o resto do flow igual.
+   Sem NVIDIA de 12 GB (ou no Mac): instale só o básico e ofereça o **RunPod** (placa alugada por hora, ComfyUI no navegador): explique em 3 linhas com a seção "SEM PLACA DE VÍDEO" do `START_HERE.txt` (custo por hora, volume mensal, desligar a máquina ao terminar) e anote `"video": "runpod"` na máquina do `configurado.json`. A outra opção é gerar o vídeo num serviço pago; o resto do flow é igual nos dois casos.
 
 ## Parte 2: personalizar
 
@@ -96,6 +96,12 @@ Siga só as partes que ela escolheu na pergunta 9. Pra entender cada ferramenta:
 2. Clone ao lado do ComfyUI: `git clone https://github.com/Aratako/Irodori-TTS "<disco>/ComfyUI/tts/Irodori-TTS"` e, dentro dela, `uv sync --extra cu128` (baixa ~5 GB).
 3. Registre na fila: `python _system/setup/configurar_comfy.py --models "<disco>/ComfyUI/models" --tts "<disco>/ComfyUI/tts/Irodori-TTS" --so-maquina`.
 4. Teste com uma frase curta em japonês e `--voice-caption` (comando no README da produção local, seção "Voz") e toque o resultado pra ela.
+
+### 3.3b RunPod (quem não tem a placa)
+
+Não instale ComfyUI nem modelos neste computador. Leve a pessoa pelo passo a passo da seção "SEM PLACA DE VÍDEO" do `START_HERE.txt`, um passo por vez, esperando ela fazer cada um: conta e crédito (o pagamento é dela, você não mexe em cartão), volume de 80 GB, pod com o template oficial de ComfyUI do RunPod, download dos modelos pelo terminal do pod com `baixar_modelos.py` e `modelos.json`, nó ComfyUI-GGUF pelo Manager, e um teste com `workflows/quadro-anime-animagine.json`. No fim, lembre: desligar o pod ao terminar.
+
+A fila (`fila.py`) não roda com o ComfyUI remoto. Nesse caso, a pessoa gera plano por plano no navegador e salva em `gerados/<ep>/local/takes/<plano>-t1.mp4`; o rascunho (`fila.py ... montar`) e a montagem rodam no computador dela.
 
 ### 3.4 Fechar
 

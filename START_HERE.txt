@@ -1,0 +1,181 @@
+COMECE AQUI
+===========
+
+Esta pasta é um segundo cérebro pra usar com o Claude Code, com um estúdio de
+animação pronto dentro. Leia este arquivo uma vez (5 minutos) e depois instale.
+
+
+O QUE ESTA PASTA FAZ POR VOCÊ
+-----------------------------
+
+1. O Claude passa a conhecer você e a lembrar das coisas
+
+   Sozinho, o Claude Code esquece tudo de uma conversa pra outra. Com esta pasta,
+   ele começa toda conversa lendo quem você é, o que você faz, como gosta de
+   trabalhar, seus projetos e onde cada um parou.
+
+   Na prática:
+   - Você não precisa repetir contexto. "Continua o roteiro do curta" já funciona.
+   - O que você aprende fica guardado. Um vídeo, um curso ou uma técnica vira uma
+     nota na wiki, e o Claude usa depois.
+   - Tudo fica organizado sozinho: cada área tem a sua pasta e o Claude anota no
+     log.md o que foi feito. Nada se perde em conversa solta.
+   - É seu. São arquivos de texto no seu computador (ou no seu Google Drive /
+     OneDrive), não uma conta num site.
+
+2. Um estúdio de animação com passo a passo
+
+   A pasta animacao/ tem um caminho de 11 etapas, da ideia até o episódio pronto,
+   e diz qual ferramenta usar em cada uma e onde salvar. Com ela você consegue:
+
+   - Transformar uma ideia em roteiro, storyboard e lista de planos, conversando
+     com o Claude.
+   - Testar a câmera antes de gerar o vídeo (motion guide): uma cena 3D simples
+     vira um MP4 em segundos. Faz o papel do Blender, sem precisar aprender Blender.
+   - Criar personagens e cenários em estilo anime.
+   - Animar cada plano em vídeo, sem pagar crédito por tentativa.
+   - Fazer o personagem falar com a boca sincronizada (lip sync).
+   - Montar um rascunho do episódio inteiro, com falas e legenda no tempo certo,
+     com uma fila que roda sozinha (até de madrugada).
+   - Fazer a montagem final com títulos, legenda, música e efeitos (HyperFrames).
+
+   O mapa completo das etapas está em animacao/PRODUCAO.md.
+
+
+COMO INSTALAR
+-------------
+
+1. Instale o Claude Code (app de desktop): https://claude.com/claude-code
+   Ele precisa de uma assinatura do Claude.
+2. Coloque esta pasta onde quiser. Se você usa mais de um computador, deixe no
+   Google Drive ou no OneDrive.
+3. Abra a pasta no Claude Code e escreva: instala
+
+O Claude faz umas perguntas (nome do cérebro, o que você faz, em que áreas
+trabalha, se vai usar a animação, que computador você tem) e depois monta tudo
+sozinho. Antes de instalar qualquer programa ou baixar algo grande, ele diz o que
+é, o tamanho, e pede a sua confirmação. Você só aprova e clica nos instaladores.
+
+Depois de instalado, é só conversar. Exemplos:
+   "cria um projeto novo de curta sobre ..."
+   "monta a lista de planos do episódio 1"
+   "faz a câmera do plano 3 no motion guide"
+   "roda a fila do episódio"
+   "monta o episódio no HyperFrames"
+   "salva o que aprendi nesse vídeo: <link>"
+
+
+QUE COMPUTADOR PRECISA
+----------------------
+
+Pra quase tudo (roteiro, storyboard, câmera, montagem, organização):
+   qualquer computador com Windows ou Mac.
+
+Pra gerar imagem e vídeo no próprio PC:
+   Windows, placa de vídeo NVIDIA com 12 GB de memória (VRAM) ou mais, 32 GB de
+   RAM e uns 60 a 90 GB livres num SSD.
+   Ex.: RTX 3060 12 GB, 4070, 4070 Ti, 4080, 4090, 5070 Ti, 5080, 5090.
+   Pra ver a sua: Gerenciador de Tarefas > Desempenho > GPU > "Memória dedicada".
+
+Não tem essa placa? Use o RunPod (abaixo). Funciona igual, só que a placa é
+alugada por hora, na internet.
+
+
+SEM PLACA DE VÍDEO: USANDO O RUNPOD
+-----------------------------------
+
+O RunPod aluga um computador com placa de vídeo forte, por hora. Você abre o
+ComfyUI (o programa que gera imagem e vídeo) no navegador e usa como se fosse
+no seu PC. Paga só enquanto a máquina está ligada.
+
+Quanto custa (confira no site, os preços mudam):
+   - Placa RTX 4090 (24 GB): cerca de US$ 0,35 a 0,90 por hora.
+   - Guardar os modelos num "network volume" de 80 GB: cerca de US$ 6 a 7 por mês,
+     cobrado enquanto o volume existir (mesmo com a máquina desligada).
+   - Um plano de vídeo de 5 segundos leva uns 3 a 5 minutos numa 4090. Ou seja,
+     uma hora gera uns 12 a 20 planos.
+
+Passo a passo:
+
+1. Crie a conta em https://www.runpod.io e coloque crédito (US$ 10 dá pra
+   começar). O pagamento é com você: o Claude não mexe em cartão.
+
+2. Crie o volume (onde os modelos ficam guardados):
+   Storage > Network Volume > New. Tamanho: 80 GB. Escolha um datacenter que
+   tenha RTX 4090 disponível (aparece na lista).
+
+3. Ligue a máquina (pod):
+   Pods > Deploy. Selecione o seu volume, escolha a placa (RTX 4090, ou outra
+   com 24 GB) e o modelo (template) OFICIAL de ComfyUI do RunPod (o que é do
+   próprio RunPod, não um feito por usuário). Deploy.
+
+4. Abra a máquina: no pod, botão Connect. Lá tem o ComfyUI (porta 8188) e um
+   terminal (JupyterLab ou Web Terminal).
+
+5. Baixe os modelos (só na primeira vez, porque ficam no volume):
+   - No JupyterLab, arraste pra dentro os arquivos baixar_modelos.py e
+     modelos.json, que estão na pasta _system/setup/ deste cérebro.
+   - Ache a pasta de modelos do ComfyUI no terminal:
+        find / -maxdepth 5 -type d -name models -path "*ComfyUI*" 2>/dev/null
+     (use a que estiver dentro de /workspace, que é o volume)
+   - Rode, trocando o caminho pelo que achou:
+        python baixar_modelos.py /workspace/ComfyUI/models basico fala
+     São uns 53 GB. Na internet do RunPod costuma levar de 10 a 30 minutos.
+   - Instale o nó ComfyUI-GGUF pelo Manager do ComfyUI (busque "GGUF", autor
+     city96) e reinicie o ComfyUI.
+
+6. Gere: no ComfyUI, arraste um dos workflows da pasta
+   animacao/ferramentas/producao-local/workflows/ deste cérebro.
+   Troque a imagem (nó LoadImage), o texto do movimento e rode.
+   Baixe o resultado e salve na pasta do projeto. Pra um plano do episódio,
+   use o nome que a fila usaria, assim o rascunho pega sozinho:
+   animacao/projetos/<seu-projeto>/gerados/<ep>/local/takes/<plano>-t1.mp4
+   (ex.: .../gerados/ep01/local/takes/02-t1.mp4). Depois peça ao Claude:
+   "monta o rascunho do episódio".
+   Se um workflow não abrir, peça ao Claude: "converte esse workflow pra eu abrir
+   no ComfyUI".
+
+7. Terminou? DESLIGUE A MÁQUINA. No pod: Stop, ou Terminate (os modelos ficam
+   no volume, então dá pra apagar a máquina sem perder nada). Máquina esquecida
+   ligada continua cobrando por hora.
+
+O que muda em relação a quem tem placa:
+   - A fila automática (que gera o episódio inteiro sozinha e monta o rascunho)
+     roda só com o ComfyUI no próprio PC. No RunPod você gera plano por plano pela
+     tela do ComfyUI, salva na pasta do projeto, e o Claude monta o resto: o
+     rascunho e a montagem final rodam no seu computador, sem placa.
+   - Roteiro, câmera (motion guide) e montagem (HyperFrames) rodam no seu
+     computador, com ou sem placa.
+
+Ao instalar, diga ao Claude que vai usar o RunPod: ele instala só o que roda no
+seu computador e pula a parte pesada.
+
+
+LIMITES (PRA NÃO TER SURPRESA)
+------------------------------
+
+- Gerar vídeo é lento: uns 5 minutos por plano de 5 segundos numa RTX 4070.
+- A voz automática (Irodori-TTS) só fala japonês. Pra português ou inglês, grave
+  ou gere a fala em outro lugar e salve como .wav na pasta falas/ do episódio: a
+  fila usa o seu arquivo.
+- Imagem, vídeo e áudio nunca vão pro GitHub (ficam fora do git). Use o Google
+  Drive ou o OneDrive pra levar a mídia pra outro computador.
+- Serviços pagos (Kling, Veo, RunPod e outros): o Claude sempre diz o preço e
+  espera o seu ok antes de gastar.
+
+
+ONDE FICA CADA COISA
+--------------------
+
+   START_HERE.txt   este arquivo
+   README.md        resumo e créditos das ferramentas
+   AGENTS.md        as regras do cérebro (o Claude preenche na instalação)
+   contexto/        quem você é (o Claude lê no começo de toda conversa)
+   wiki/            o que você aprende
+   animacao/        o estúdio: projetos, ferramentas e o passo a passo
+   gerados/         imagens e vídeos soltos (fora do git)
+   arquivo/         o que já foi entregue ou abandonado
+   _system/         scripts de instalação e regras dos agentes
+
+Dúvida em qualquer coisa: pergunte ao Claude, dentro desta pasta. Ele lê os
+manuais e responde com base neles.
